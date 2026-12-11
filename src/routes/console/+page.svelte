@@ -74,6 +74,7 @@
 		<TriangleAlert class="size-4" />
 		<AlertTitle>打不开控制台</AlertTitle>
 		<AlertDescription>{error}</AlertDescription>
+		<Button class="mt-3" size="sm" variant="outline" onclick={load}>重试</Button>
 	</Alert>
 {/if}
 

@@ -41,15 +41,20 @@
 	let error = $state<string | null>(null);
 	let submitting = $state(false);
 
-	onMount(async () => {
+	onMount(() => {
 		query = new URLSearchParams(window.location.search);
+		void load();
+	});
+
+	async function load() {
+		error = null;
 		try {
 			description = await api.describeAuthorize(query);
 			granted = [...description.scope];
 		} catch (problem) {
 			error = problem instanceof ApiError ? problem.message : String(problem);
 		}
-	});
+	}
 
 	function availablePreset(scopes: string[]): boolean {
 		return description !== null && scopes.every((scope) => description!.scope.includes(scope));
@@ -97,6 +102,7 @@
 		<TriangleAlert class="size-4" />
 		<AlertTitle>授权失败</AlertTitle>
 		<AlertDescription>{error}</AlertDescription>
+		<Button class="mt-3" size="sm" variant="outline" onclick={load}>重试</Button>
 	</Alert>
 {:else if !description}
 	<div class="space-y-3">
