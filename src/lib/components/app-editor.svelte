@@ -30,14 +30,11 @@
 	onMount(async () => {
 		notice = new URLSearchParams(window.location.search).get('notice');
 		try {
+			const data = await api.newApp();
+			scopes = data.scopes;
+			kinds = data.deploymentKinds;
 			if (appId) {
 				app = await api.getApp(appId);
-				scopes = (await api.newApp()).scopes;
-				kinds = (await api.newApp()).deploymentKinds;
-			} else {
-				const data = await api.newApp();
-				scopes = data.scopes;
-				kinds = data.deploymentKinds;
 			}
 		} catch (problem) {
 			error = problem instanceof Error ? problem.message : String(problem);
