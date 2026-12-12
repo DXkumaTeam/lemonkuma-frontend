@@ -38,3 +38,7 @@ npm test        # vitest
 ## 技术栈
 
 Svelte 5 + SvelteKit、Tailwind CSS 4、shadcn-svelte（lyra 样式）、lucide 图标（`@lucide/svelte`）。
+
+## License
+
+[AGPL-3.0-or-later](LICENSE)。
