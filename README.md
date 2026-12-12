@@ -29,7 +29,10 @@ npm run preview               # 本地预览产物
 npm run check   # svelte-check（类型）
 npm run lint    # prettier + eslint
 npm test        # vitest
+npm run test:e2e  # Playwright：自动起 Postgres 测试库与后端
 ```
+
+E2E 默认从同级 `../lemonkuma` 检出后端；可用 `LEMONKUMA_DIR` 指定，Postgres 连接读 `PGHOST`/`PGUSER`/`PGPASSWORD`。CI 的 `e2e` job 需要 `LEMONKUMA_REPO_TOKEN` secret（对私有后端仓只读的 fine-grained token），未设置时该 job 跳过。
 
 ## 部署
 
