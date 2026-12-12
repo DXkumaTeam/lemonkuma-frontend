@@ -36,7 +36,9 @@ E2E 默认从同级 `../lemonkuma` 检出后端；可用 `LEMONKUMA_DIR` 指定�
 
 ## 部署
 
-把 `build/` 交给 nginx 等静态服务器：页面路由回落 `index.html`，`/api`、`/oauth`、`/.well-known` 反代给 Lemonkuma 后端（参考后端 README 的 nginx 示例）。静态服务器需要转发 `X-Forwarded-Proto/Host/Prefix` 或由网关注入 `X-Kuma-User`。
+默认随后端一起发布：后端镜像构建时按 `FRONTEND_SHA` 从本仓取提交、`BASE_PATH=/v1` 构建并打进 `wwwroot`，页面与 API 同容器同源。
+
+也可以只发布静态产物：把 `build/` 交给 nginx 等静态服务器，页面路由回落 `index.html`，`/api`、`/oauth`、`/.well-known` 反代给 Lemonkuma 后端（参考后端 README 的 nginx 示例）。静态服务器需要转发 `X-Forwarded-Proto/Host/Prefix` 或由网关注入 `X-Kuma-User`。
 
 ## 技术栈
 
