@@ -24,8 +24,6 @@ jobs:
 
   e2e:
     runs-on: ubuntu-latest
-    # Skipped until the fine-grained token for the private backend repo is set.
-    if: ${{ secrets.LEMONKUMA_REPO_TOKEN != '' }}
     services:
       postgres:
         image: postgres:17
