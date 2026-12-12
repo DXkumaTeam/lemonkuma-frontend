@@ -25,3 +25,7 @@ vite.config.ts.timestamp-*
 
 # Logs
 *.log
+
+# Playwright
+test-results/
+playwright-report/

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
+	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
 	import { Alert, AlertDescription, AlertTitle } from '#lib/components/ui/alert';
 	import { Button } from '#lib/components/ui/button';
@@ -28,7 +29,9 @@
 	let loading = $state(true);
 
 	onMount(async () => {
-		notice = new URLSearchParams(window.location.search).get('notice');
+		const carried = (page.state ?? {}) as { secret?: string; notice?: string };
+		secret = carried?.secret ?? null;
+		notice = carried?.notice ?? new URLSearchParams(window.location.search).get('notice');
 		try {
 			const data = await api.newApp();
 			scopes = data.scopes;
@@ -52,7 +55,10 @@
 			secret = saved.secret;
 			notice = saved.notice;
 			if (!appId) {
-				await goto(resolve('/console/apps/[id]', { id: saved.id }), { replaceState: true });
+				await goto(resolve('/console/apps/[id]', { id: saved.id }), {
+					replaceState: true,
+					state: { secret: saved.secret, notice: saved.notice }
+				});
 			}
 		} catch (problem) {
 			error = problem instanceof Error ? problem.message : String(problem);
@@ -116,7 +122,9 @@
 				<Alert>
 					<KeyRound class="size-4" />
 					<AlertTitle>client_secret（只显示这一次）</AlertTitle>
-					<AlertDescription><code class="break-all">{secret}</code></AlertDescription>
+					<AlertDescription>
+						<code class="break-all" data-testid="app-secret">{secret}</code>
+					</AlertDescription>
 				</Alert>
 			{/if}
 			{#if error}
